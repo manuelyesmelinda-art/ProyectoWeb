@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  catalogo.xsd — Esquema XML (XSD 1.0) para datos.xml
+  NexusTech Hardware & Cloud
+
+  Complementa a catalogo.dtd añadiendo tipos de datos:
+    · id           → xs:ID con patrón NX-AAA-000
+    · categoria    → lista cerrada de categorías
+    · precio       → decimal ≥ 0 con 2 decimales
+    · stock        → entero no negativo
+    · valoracion   → decimal entre 0.0 y 5.0 con 1 decimal
+    · imagen/@src  → ruta relativa a un archivo .svg/.png/.jpg/.webp
+
+  Validación: ver la sección "Validar los archivos XML" del README.md
+  (xmllint con las opciones noout y schema, o Python + lxml).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified"
+           xml:lang="es">
+
+  <xs:annotation>
+    <xs:documentation>
+      Catálogo de productos y servicios tecnológicos de NexusTech Hardware &amp; Cloud.
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- ================= Tipos simples ================= -->
+
+  <xs:simpleType name="IdProductoType">
+    <xs:annotation>
+      <xs:documentation>Identificador único: prefijo NX, código de familia de 3 letras y número de 3 dígitos.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:ID">
+      <xs:pattern value="NX-[A-Z]{3}-[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SiNoType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="si"/>
+      <xs:enumeration value="no"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TextoNoVacioType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="300"/>
+      <xs:whiteSpace value="collapse"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CategoriaType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Portátiles"/>
+      <xs:enumeration value="Equipos de escritorio"/>
+      <xs:enumeration value="Componentes"/>
+      <xs:enumeration value="Monitores"/>
+      <xs:enumeration value="Redes"/>
+      <xs:enumeration value="Servidores"/>
+      <xs:enumeration value="Soluciones cloud"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ImporteType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MonedaType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="USD"/>
+      <xs:enumeration value="EUR"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PeriodoType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="unico"/>
+      <xs:enumeration value="mensual"/>
+      <xs:enumeration value="anual"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DisponibilidadType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="en-stock"/>
+      <xs:enumeration value="bajo-stock"/>
+      <xs:enumeration value="agotado"/>
+      <xs:enumeration value="bajo-demanda"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ValoracionType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="5"/>
+      <xs:fractionDigits value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RutaImagenType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9_\-/]+\.(svg|png|jpg|jpeg|webp)"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ================= Tipos complejos ================= -->
+
+  <xs:complexType name="PrecioType">
+    <xs:simpleContent>
+      <xs:extension base="ImporteType">
+        <xs:attribute name="moneda" type="MonedaType" default="USD"/>
+        <xs:attribute name="periodo" type="PeriodoType" default="unico"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="StockType">
+    <xs:simpleContent>
+      <xs:extension base="xs:nonNegativeInteger">
+        <xs:attribute name="disponibilidad" type="DisponibilidadType" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="SpecType">
+    <xs:simpleContent>
+      <xs:extension base="TextoNoVacioType">
+        <xs:attribute name="nombre" type="TextoNoVacioType" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="EspecificacionesType">
+    <xs:sequence>
+      <xs:element name="spec" type="SpecType" minOccurs="1" maxOccurs="8"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ImagenType">
+    <xs:attribute name="src" type="RutaImagenType" use="required"/>
+    <xs:attribute name="alt" type="TextoNoVacioType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="ProductoType">
+    <xs:sequence>
+      <xs:element name="nombre" type="TextoNoVacioType"/>
+      <xs:element name="categoria" type="CategoriaType"/>
+      <xs:element name="marca" type="TextoNoVacioType"/>
+      <xs:element name="precio" type="PrecioType"/>
+      <xs:element name="stock" type="StockType"/>
+      <xs:element name="valoracion" type="ValoracionType"/>
+      <xs:element name="descripcion" type="TextoNoVacioType"/>
+      <xs:element name="especificaciones" type="EspecificacionesType"/>
+      <xs:element name="imagen" type="ImagenType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="IdProductoType" use="required"/>
+    <xs:attribute name="destacado" type="SiNoType" default="no"/>
+  </xs:complexType>
+
+  <!-- ================= Elemento raíz ================= -->
+
+  <xs:element name="catalogo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="producto" type="ProductoType" minOccurs="6" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string" use="required"/>
+      <xs:attribute name="actualizado" type="xs:date" use="required"/>
+    </xs:complexType>
+    <!-- Garantiza que cada nombre de producto sea único -->
+    <xs:unique name="nombreUnico">
+      <xs:selector xpath="producto"/>
+      <xs:field xpath="nombre"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>

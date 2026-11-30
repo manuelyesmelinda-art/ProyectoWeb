@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Portátil NexusBook Pro 14">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17223b"/>
+      <stop offset="1" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#26365a"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" fill="url(#dots)"/>
+  <ellipse cx="200" cy="262" rx="130" ry="10" fill="#000" opacity="0.35"/>
+  <rect x="100" y="60" width="200" height="132" rx="10" fill="#0b1120" stroke="url(#ac)" stroke-width="4"/>
+  <rect x="112" y="72" width="176" height="108" rx="4" fill="#111a2e"/>
+  <g stroke-linecap="round" stroke-width="6">
+    <path d="M126 90h40" stroke="#a78bfa"/><path d="M176 90h60" stroke="#22d3ee"/>
+    <path d="M140 108h70" stroke="#818cf8"/><path d="M140 126h50" stroke="#22d3ee"/>
+    <path d="M200 126h40" stroke="#34d399"/><path d="M126 144h30" stroke="#a78bfa"/>
+    <path d="M140 162h90" stroke="#818cf8"/>
+  </g>
+  <path d="M70 198h260l-16 26H86z" fill="#26365a" stroke="url(#ac)" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="176" y="204" width="48" height="6" rx="3" fill="#0b1120"/>
+</svg>

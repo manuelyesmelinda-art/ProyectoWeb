@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Servicio Nexus Cloud VPS Pro">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17223b"/>
+      <stop offset="1" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#26365a"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" fill="url(#dots)"/>
+  <ellipse cx="200" cy="262" rx="130" ry="10" fill="#000" opacity="0.35"/>
+  <path d="M138 140c-25 0-44-18-44-41s19-41 44-41c7-28 33-48 63-48 35 0 63 25 66 58 24 2 42 20 42 41 0 18-16 31-36 31z" fill="#0b1120" stroke="url(#ac)" stroke-width="4"/>
+  <path d="M180 80l-14 18 14 18M220 80l14 18-14 18M206 74l-12 48" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 140v40M150 140c0 30-50 20-50 40M250 140c0 30 50 20 50 40" fill="none" stroke="#818cf8" stroke-width="3" stroke-dasharray="6 6"/>
+  <rect x="60" y="182" width="80" height="50" rx="8" fill="#17223b" stroke="#22d3ee" stroke-width="3"/>
+  <rect x="160" y="182" width="80" height="50" rx="8" fill="#17223b" stroke="#818cf8" stroke-width="3"/>
+  <rect x="260" y="182" width="80" height="50" rx="8" fill="#17223b" stroke="#a78bfa" stroke-width="3"/>
+  <g fill="#34d399"><circle cx="76" cy="207" r="5"/><circle cx="176" cy="207" r="5"/><circle cx="276" cy="207" r="5"/></g>
+  <path d="M92 207h34M192 207h34M292 207h34" stroke="#26365a" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,74 @@
+<!--
+  catalogo.dtd — Definición de tipo de documento para datos.xml
+  NexusTech Hardware & Cloud
+
+  Estructura:
+    catalogo
+      └── producto (1..n)
+            ├── nombre
+            ├── categoria
+            ├── marca
+            ├── precio            @moneda, @periodo
+            ├── stock             @disponibilidad
+            ├── valoracion
+            ├── descripcion
+            ├── especificaciones
+            │     └── spec (1..n) @nombre
+            └── imagen (vacío)    @src, @alt
+
+  Nota: la DTD solo valida estructura y enumeraciones de atributos.
+  Los tipos de datos (decimales, enteros, rangos, patrón del id y lista
+  cerrada de categorías) se validan con catalogo.xsd.
+-->
+
+<!-- Raíz del documento -->
+<!ELEMENT catalogo (producto+)>
+<!ATTLIST catalogo
+  version                        CDATA  #REQUIRED
+  actualizado                    CDATA  #REQUIRED
+  xmlns:xsi                      CDATA  #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation  CDATA  #IMPLIED
+>
+
+<!-- Producto o solución tecnológica -->
+<!ELEMENT producto (nombre, categoria, marca, precio, stock, valoracion, descripcion, especificaciones, imagen)>
+<!ATTLIST producto
+  id         ID       #REQUIRED
+  destacado  (si|no)  "no"
+>
+
+<!ELEMENT nombre       (#PCDATA)>
+<!ELEMENT categoria    (#PCDATA)>
+<!ELEMENT marca        (#PCDATA)>
+
+<!-- Precio: número decimal; moneda ISO 4217 y periodicidad del cobro -->
+<!ELEMENT precio       (#PCDATA)>
+<!ATTLIST precio
+  moneda   (USD|EUR)                 "USD"
+  periodo  (unico|mensual|anual)     "unico"
+>
+
+<!-- Stock: unidades disponibles y estado de disponibilidad -->
+<!ELEMENT stock        (#PCDATA)>
+<!ATTLIST stock
+  disponibilidad  (en-stock|bajo-stock|agotado|bajo-demanda)  #REQUIRED
+>
+
+<!-- Valoración media de clientes (0.0 – 5.0) -->
+<!ELEMENT valoracion   (#PCDATA)>
+
+<!ELEMENT descripcion  (#PCDATA)>
+
+<!-- Especificaciones técnicas clave -->
+<!ELEMENT especificaciones (spec+)>
+<!ELEMENT spec         (#PCDATA)>
+<!ATTLIST spec
+  nombre  CDATA  #REQUIRED
+>
+
+<!-- Imagen del producto (ruta relativa a la raíz del sitio) -->
+<!ELEMENT imagen EMPTY>
+<!ATTLIST imagen
+  src  CDATA  #REQUIRED
+  alt  CDATA  #REQUIRED
+>

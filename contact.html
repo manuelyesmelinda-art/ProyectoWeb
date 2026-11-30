@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | NexusTech Hardware &amp; Cloud</title>
+  <meta name="description" content="Contacta con NexusTech Hardware & Cloud para pedir presupuesto de hardware, nube privada o soporte técnico.">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>NexusTech <span class="brand__tag">Hardware &amp; Cloud</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="nav-toggle__label">Menú</span>
+        </button>
+        <ul class="site-nav__list" id="primary-menu">
+          <li><a class="site-nav__link" href="index.html">Inicio</a></li>
+          <li><a class="site-nav__link" href="about.html">Nosotros</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Catálogo</a></li>
+          <li><a class="site-nav__link" href="contact.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li><span aria-current="page">Contacto</span></li>
+          </ol>
+        </nav>
+        <span class="eyebrow">Hablemos</span>
+        <h1 id="page-title">Cuéntanos qué necesita tu equipo</h1>
+        <p>Respondemos a todas las solicitudes en menos de 24 horas laborables. Para incidencias urgentes de clientes cloud, usa el teléfono de soporte 24/7.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="form-title">
+      <div class="container two-col">
+        <div>
+          <h2 id="form-title">Formulario de contacto</h2>
+          <p class="text-muted">Los campos marcados con <span class="required" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
+
+          <!-- Resumen de errores (se rellena con JavaScript) -->
+          <div id="form-summary" class="alert alert--error" role="alert" tabindex="-1" hidden></div>
+
+          <!-- Mensaje de éxito del envío simulado -->
+          <div id="form-success" class="alert alert--success" role="status" tabindex="-1" hidden>
+            <div>
+              <strong class="alert__title">¡Mensaje enviado correctamente!</strong>
+              <p>Gracias, <span data-success-name>cliente</span>. Hemos registrado tu solicitud con la referencia <strong data-success-ticket>NX-000000</strong>. Te responderemos en menos de 24 horas laborables.</p>
+              <p class="form__note">Este es un envío simulado con fines de demostración: no se ha transmitido ningún dato.</p>
+            </div>
+          </div>
+
+          <form id="contact-form" class="form" action="#" method="post" aria-labelledby="form-title">
+            <div class="form__grid">
+              <div class="field">
+                <label for="nombre">Nombre completo <span class="required" aria-hidden="true">*</span></label>
+                <input class="input" type="text" id="nombre" name="nombre" autocomplete="name" required minlength="3" maxlength="80" aria-describedby="nombre-error">
+                <p class="field__error" id="nombre-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="email">Correo electrónico <span class="required" aria-hidden="true">*</span></label>
+                <input class="input" type="email" id="email" name="email" autocomplete="email" required maxlength="120" placeholder="nombre@empresa.com" aria-describedby="email-error">
+                <p class="field__error" id="email-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="telefono">Teléfono <span class="text-muted">(opcional)</span></label>
+                <input class="input" type="tel" id="telefono" name="telefono" autocomplete="tel" pattern="\+?[0-9 ]{7,20}" maxlength="20" placeholder="+34 600 000 000" aria-describedby="telefono-hint telefono-error">
+                <p class="field__hint" id="telefono-hint">Solo números y espacios; puede empezar por +.</p>
+                <p class="field__error" id="telefono-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="empresa">Empresa <span class="text-muted">(opcional)</span></label>
+                <input class="input" type="text" id="empresa" name="empresa" autocomplete="organization" maxlength="100" aria-describedby="empresa-error">
+                <p class="field__error" id="empresa-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field field--full">
+                <label for="asunto">Asunto <span class="required" aria-hidden="true">*</span></label>
+                <select class="select" id="asunto" name="asunto" required aria-describedby="asunto-error">
+                  <option value="">Selecciona un asunto</option>
+                  <option value="presupuesto">Solicitar presupuesto</option>
+                  <option value="cloud">Contratar Nexus Cloud</option>
+                  <option value="soporte">Soporte técnico</option>
+                  <option value="garantia">Garantía y devoluciones</option>
+                  <option value="otro">Otro motivo</option>
+                </select>
+                <p class="field__error" id="asunto-error" aria-live="polite"></p>
+              </div>
+
+              <fieldset class="field field--full fieldset" aria-describedby="interes-error">
+                <legend>Área de interés <span class="required" aria-hidden="true">*</span></legend>
+                <div class="options">
+                  <label class="option"><input type="radio" name="interes" id="interes-hardware" value="hardware" required> Hardware</label>
+                  <label class="option"><input type="radio" name="interes" id="interes-cloud" value="cloud"> Cloud</label>
+                  <label class="option"><input type="radio" name="interes" id="interes-ambos" value="ambos"> Hardware + Cloud</label>
+                  <label class="option"><input type="radio" name="interes" id="interes-otro" value="otro"> Otro</label>
+                </div>
+                <p class="field__error" id="interes-error" aria-live="polite"></p>
+              </fieldset>
+
+              <div class="field field--full">
+                <label for="mensaje">Mensaje <span class="required" aria-hidden="true">*</span></label>
+                <textarea class="textarea" id="mensaje" name="mensaje" required minlength="20" maxlength="1000" placeholder="Describe tu proyecto, número de equipos, plazos…" aria-describedby="mensaje-hint mensaje-error"></textarea>
+                <p class="field__hint" id="mensaje-hint">Entre 20 y 1000 caracteres.</p>
+                <p class="field__counter" id="mensaje-counter" aria-hidden="true">0 / 1000 caracteres</p>
+                <p class="field__error" id="mensaje-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field field--full">
+                <label class="consent" for="privacidad">
+                  <input type="checkbox" id="privacidad" name="privacidad" required aria-describedby="privacidad-error">
+                  <span>He leído y acepto la política de privacidad y consiento el tratamiento de mis datos para responder a esta solicitud. <span class="required" aria-hidden="true">*</span></span>
+                </label>
+                <p class="field__error" id="privacidad-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit">
+                <span class="btn__spinner" aria-hidden="true"></span>
+                <span class="btn__label">Enviar mensaje</span>
+              </button>
+              <button class="btn btn--ghost" type="reset">Borrar formulario</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="aside-box aside-sticky" aria-labelledby="info-title">
+          <h2 id="info-title">Otras formas de contacto</h2>
+          <address>
+            <ul class="contact-list">
+              <li>
+                <strong>Ventas</strong>
+                <a href="mailto:ventas@nexustech.example">ventas@nexustech.example</a>
+              </li>
+              <li>
+                <strong>Soporte 24/7</strong>
+                <a href="tel:+34910000099">+34 910 000 099</a>
+              </li>
+              <li>
+                <strong>Oficina central</strong>
+                <span>Calle de la Innovación 42, 28001 Madrid, España</span>
+              </li>
+              <li>
+                <strong>Horario comercial</strong>
+                <span>Lunes a viernes, de 9:00 a 19:00 (CET)</span>
+              </li>
+            </ul>
+          </address>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <section aria-labelledby="footer-brand">
+          <h2 id="footer-brand">NexusTech Hardware &amp; Cloud</h2>
+          <p>Hardware profesional y nube privada para equipos que necesitan rendimiento, seguridad y un soporte cercano.</p>
+        </section>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navegación</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+            <li><a href="catalog.html">Catálogo</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-data">
+          <h2 id="footer-data">Datos abiertos</h2>
+          <ul class="footer-links">
+            <li><a href="xml/datos.xml">datos.xml</a></li>
+            <li><a href="xml/catalogo.xsd">catalogo.xsd</a></li>
+            <li><a href="xml/catalogo.dtd">catalogo.dtd</a></li>
+            <li><a href="xml/catalogo.xsl">catalogo.xsl</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact">Contacto</h2>
+          <address>
+            <ul class="footer-links">
+              <li><a href="mailto:contacto@nexustech.example">contacto@nexustech.example</a></li>
+              <li><a href="tel:+34910000000">+34 910 000 000</a></li>
+              <li>Calle de la Innovación 42, Madrid</li>
+            </ul>
+          </address>
+        </section>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© <span data-current-year>2026</span> NexusTech Hardware &amp; Cloud. Proyecto de demostración.</p>
+        <p>Hecho con HTML5, CSS3, XML y XSLT.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

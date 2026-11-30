@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo | NexusTech Hardware &amp; Cloud</title>
+  <meta name="description" content="Catálogo de portátiles, componentes, monitores, redes, servidores y soluciones cloud de NexusTech, generado a partir de XML y XSLT.">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>NexusTech <span class="brand__tag">Hardware &amp; Cloud</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="nav-toggle__label">Menú</span>
+        </button>
+        <ul class="site-nav__list" id="primary-menu">
+          <li><a class="site-nav__link" href="index.html">Inicio</a></li>
+          <li><a class="site-nav__link" href="about.html">Nosotros</a></li>
+          <li><a class="site-nav__link" href="catalog.html" aria-current="page">Catálogo</a></li>
+          <li><a class="site-nav__link" href="contact.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li><span aria-current="page">Catálogo</span></li>
+          </ol>
+        </nav>
+        <span class="eyebrow">Catálogo dinámico · XML + XSLT</span>
+        <h1 id="page-title">Equipos, componentes y soluciones cloud</h1>
+        <p>Todos los productos se cargan desde <code>xml/datos.xml</code> y se transforman en el navegador con la hoja <code>xml/catalogo.xsl</code>. Busca, filtra por categoría u ordena los resultados.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="results-title">
+      <div class="container">
+        <h2 id="results-title" class="visually-hidden">Productos del catálogo</h2>
+
+        <form class="catalog-toolbar" role="search" aria-label="Filtrar catálogo" onsubmit="return false;">
+          <div class="field field--search">
+            <label for="catalog-search">Buscar producto</label>
+            <input class="input" type="search" id="catalog-search" name="q" placeholder="Nombre, marca, SKU o característica" autocomplete="off" disabled>
+          </div>
+          <div class="field">
+            <label for="catalog-category">Categoría</label>
+            <select class="select" id="catalog-category" name="categoria" disabled>
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="catalog-sort">Ordenar por</label>
+            <select class="select" id="catalog-sort" name="orden" disabled>
+              <option value="relevancia">Orden del catálogo</option>
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+              <option value="nombre">Nombre (A–Z)</option>
+              <option value="valoracion">Mejor valorados</option>
+            </select>
+          </div>
+        </form>
+
+        <div id="catalog-status" class="alert alert--info" role="status" tabindex="-1">
+          <div>
+            <strong class="alert__title">Cargando catálogo…</strong>
+            <p>Descargando <code>datos.xml</code> y <code>catalogo.xsl</code>.</p>
+          </div>
+        </div>
+
+        <p id="catalog-count" class="catalog-count" aria-live="polite"></p>
+
+        <div id="catalog-output" aria-busy="true">
+          <div class="skeleton-grid" aria-hidden="true">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="alert alert--warning">
+            <div>
+              <strong class="alert__title">JavaScript está desactivado</strong>
+              <p>El catálogo se genera con JavaScript (XSLTProcessor). Actívalo o consulta los datos en bruto en <a href="xml/datos.xml">xml/datos.xml</a>.</p>
+            </div>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="section section--alt" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="eyebrow">Arquitectura</span>
+          <h2 id="how-title">Cómo se genera este catálogo</h2>
+          <p>Separamos datos, estructura y presentación siguiendo los estándares del W3C.</p>
+        </header>
+        <div class="grid grid--2 grid--4">
+          <article class="card reveal">
+            <h3>1. Datos XML</h3>
+            <p><a href="xml/datos.xml">datos.xml</a> contiene 8 productos con id, categoría, marca, precio, stock, valoración, especificaciones e imagen.</p>
+          </article>
+          <article class="card reveal">
+            <h3>2. Validación</h3>
+            <p><a href="xml/catalogo.dtd">catalogo.dtd</a> define la estructura y <a href="xml/catalogo.xsd">catalogo.xsd</a> los tipos de datos, rangos y patrones.</p>
+          </article>
+          <article class="card reveal">
+            <h3>3. Transformación XSLT</h3>
+            <p><a href="xml/catalogo.xsl">catalogo.xsl</a> convierte cada <code>&lt;producto&gt;</code> en una tarjeta HTML semántica y accesible.</p>
+          </article>
+          <article class="card reveal">
+            <h3>4. JavaScript</h3>
+            <p><code>js/catalog.js</code> aplica la XSL con <code>XSLTProcessor</code> y, si el navegador no lo admite, usa un modo de compatibilidad con la API DOM.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <section aria-labelledby="footer-brand">
+          <h2 id="footer-brand">NexusTech Hardware &amp; Cloud</h2>
+          <p>Hardware profesional y nube privada para equipos que necesitan rendimiento, seguridad y un soporte cercano.</p>
+        </section>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navegación</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+            <li><a href="catalog.html">Catálogo</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-data">
+          <h2 id="footer-data">Datos abiertos</h2>
+          <ul class="footer-links">
+            <li><a href="xml/datos.xml">datos.xml</a></li>
+            <li><a href="xml/catalogo.xsd">catalogo.xsd</a></li>
+            <li><a href="xml/catalogo.dtd">catalogo.dtd</a></li>
+            <li><a href="xml/catalogo.xsl">catalogo.xsl</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact">Contacto</h2>
+          <address>
+            <ul class="footer-links">
+              <li><a href="mailto:contacto@nexustech.example">contacto@nexustech.example</a></li>
+              <li><a href="tel:+34910000000">+34 910 000 000</a></li>
+              <li>Calle de la Innovación 42, Madrid</li>
+            </ul>
+          </address>
+        </section>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© <span data-current-year>2026</span> NexusTech Hardware &amp; Cloud. Proyecto de demostración.</p>
+        <p>Hecho con HTML5, CSS3, XML y XSLT.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

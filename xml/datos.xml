@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  datos.xml — Catálogo de productos y soluciones de NexusTech Hardware & Cloud.
+  Validable contra:
+    · DTD : catalogo.dtd  (declarada en el DOCTYPE)
+    · XSD : catalogo.xsd  (declarado en xsi:noNamespaceSchemaLocation)
+  Transformado en el navegador con catalogo.xsl (ver js/catalog.js).
+-->
+<!DOCTYPE catalogo SYSTEM "catalogo.dtd">
+<catalogo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="catalogo.xsd"
+          version="1.0"
+          actualizado="2026-11-30">
+
+  <producto id="NX-LAP-001" destacado="si">
+    <nombre>NexusBook Pro 14</nombre>
+    <categoria>Portátiles</categoria>
+    <marca>NexusTech</marca>
+    <precio moneda="USD" periodo="unico">1499.00</precio>
+    <stock disponibilidad="en-stock">24</stock>
+    <valoracion>4.8</valoracion>
+    <descripcion>Portátil ultraligero de 1,2 kg para desarrollo y creación de contenido, con chasis de aluminio reciclado y hasta 18 horas de autonomía.</descripcion>
+    <especificaciones>
+      <spec nombre="Procesador">Nexus N3 Pro, 12 núcleos</spec>
+      <spec nombre="Memoria">32 GB LPDDR5X</spec>
+      <spec nombre="Almacenamiento">1 TB SSD NVMe Gen4</spec>
+      <spec nombre="Pantalla">14" OLED 2,8K a 120 Hz</spec>
+    </especificaciones>
+    <imagen src="img/products/laptop.svg" alt="Ilustración del portátil NexusBook Pro 14 abierto con código en pantalla"/>
+  </producto>
+
+  <producto id="NX-DSK-002" destacado="si">
+    <nombre>Workstation Titan X9</nombre>
+    <categoria>Equipos de escritorio</categoria>
+    <marca>Kairo</marca>
+    <precio moneda="USD" periodo="unico">3299.00</precio>
+    <stock disponibilidad="bajo-stock">6</stock>
+    <valoracion>4.9</valoracion>
+    <descripcion>Estación de trabajo para renderizado 3D, simulación e inteligencia artificial local, con refrigeración líquida silenciosa.</descripcion>
+    <especificaciones>
+      <spec nombre="Procesador">24 núcleos / 32 hilos, 5,6 GHz</spec>
+      <spec nombre="Memoria">128 GB DDR5 ECC</spec>
+      <spec nombre="Gráfica">Voltra V90, 24 GB</spec>
+      <spec nombre="Refrigeración">Líquida de 360 mm</spec>
+    </especificaciones>
+    <imagen src="img/products/workstation.svg" alt="Ilustración de la torre Workstation Titan X9 con iluminación cian"/>
+  </producto>
+
+  <producto id="NX-GPU-003" destacado="no">
+    <nombre>Voltra V80 Ti 16 GB</nombre>
+    <categoria>Componentes</categoria>
+    <marca>Voltra</marca>
+    <precio moneda="USD" periodo="unico">899.00</precio>
+    <stock disponibilidad="en-stock">15</stock>
+    <valoracion>4.7</valoracion>
+    <descripcion>Tarjeta gráfica de gama alta con trazado de rayos por hardware y aceleración para modelos de IA y edición de vídeo 8K.</descripcion>
+    <especificaciones>
+      <spec nombre="Memoria">16 GB GDDR7</spec>
+      <spec nombre="Núcleos">10.240 núcleos de sombreado</spec>
+      <spec nombre="Consumo">320 W TGP</spec>
+      <spec nombre="Salidas">3× DisplayPort 2.1, 1× HDMI 2.1</spec>
+    </especificaciones>
+    <imagen src="img/products/gpu.svg" alt="Ilustración de la tarjeta gráfica Voltra V80 Ti con dos ventiladores"/>
+  </producto>
+
+  <producto id="NX-SSD-004" destacado="no">
+    <nombre>Strata NVMe Gen5 2 TB</nombre>
+    <categoria>Componentes</categoria>
+    <marca>Strata</marca>
+    <precio moneda="USD" periodo="unico">239.90</precio>
+    <stock disponibilidad="en-stock">58</stock>
+    <valoracion>4.6</valoracion>
+    <descripcion>Unidad SSD M.2 de quinta generación con disipador de grafeno, ideal para estaciones de trabajo y gaming exigente.</descripcion>
+    <especificaciones>
+      <spec nombre="Interfaz">PCIe 5.0 x4, M.2 2280</spec>
+      <spec nombre="Lectura">12.400 MB/s</spec>
+      <spec nombre="Escritura">11.800 MB/s</spec>
+      <spec nombre="Durabilidad">1.200 TBW, 5 años de garantía</spec>
+    </especificaciones>
+    <imagen src="img/products/ssd.svg" alt="Ilustración de la unidad SSD M.2 Strata NVMe Gen5"/>
+  </producto>
+
+  <producto id="NX-MON-005" destacado="no">
+    <nombre>Orbis View 27 4K</nombre>
+    <categoria>Monitores</categoria>
+    <marca>Orbis</marca>
+    <precio moneda="USD" periodo="unico">549.00</precio>
+    <stock disponibilidad="agotado">0</stock>
+    <valoracion>4.5</valoracion>
+    <descripcion>Monitor profesional calibrado de fábrica, con conexión USB-C de un solo cable y soporte ergonómico ajustable.</descripcion>
+    <especificaciones>
+      <spec nombre="Panel">27" IPS, 3840 × 2160</spec>
+      <spec nombre="Refresco">144 Hz, 1 ms</spec>
+      <spec nombre="Color">98 % DCI-P3, HDR600</spec>
+      <spec nombre="Conexiones">USB-C 90 W, DP 1.4, HDMI 2.1</spec>
+    </especificaciones>
+    <imagen src="img/products/monitor.svg" alt="Ilustración del monitor Orbis View 27 mostrando un panel de métricas"/>
+  </producto>
+
+  <producto id="NX-NET-006" destacado="no">
+    <nombre>Helix Mesh Wi-Fi 7 (pack de 3)</nombre>
+    <categoria>Redes</categoria>
+    <marca>Helix</marca>
+    <precio moneda="USD" periodo="unico">429.00</precio>
+    <stock disponibilidad="en-stock">31</stock>
+    <valoracion>4.4</valoracion>
+    <descripcion>Sistema mallado tribanda para oficinas y hogares grandes, con gestión desde la nube y VLAN para invitados.</descripcion>
+    <especificaciones>
+      <spec nombre="Estándar">Wi-Fi 7 tribanda (2,4 / 5 / 6 GHz)</spec>
+      <spec nombre="Velocidad">Hasta 19 Gbps combinados</spec>
+      <spec nombre="Cobertura">Hasta 600 m²</spec>
+      <spec nombre="Puertos">2× 10 GbE por nodo</spec>
+    </especificaciones>
+    <imagen src="img/products/router.svg" alt="Ilustración de un nodo del sistema Helix Mesh Wi-Fi 7 emitiendo señal"/>
+  </producto>
+
+  <producto id="NX-CLD-007" destacado="si">
+    <nombre>Nexus Cloud VPS Pro</nombre>
+    <categoria>Soluciones cloud</categoria>
+    <marca>NexusTech</marca>
+    <precio moneda="USD" periodo="mensual">79.00</precio>
+    <stock disponibilidad="bajo-demanda">0</stock>
+    <valoracion>4.8</valoracion>
+    <descripcion>Servidor privado virtual con recursos dedicados, copias de seguridad diarias y despliegue en menos de 60 segundos.</descripcion>
+    <especificaciones>
+      <spec nombre="vCPU">8 vCPU dedicadas</spec>
+      <spec nombre="Memoria">32 GB RAM</spec>
+      <spec nombre="Almacenamiento">400 GB NVMe replicado</spec>
+      <spec nombre="SLA">99,99 % de disponibilidad</spec>
+    </especificaciones>
+    <imagen src="img/products/cloud.svg" alt="Ilustración de una nube conectada a varios servidores virtuales"/>
+  </producto>
+
+  <producto id="NX-SRV-008" destacado="no">
+    <nombre>Kairo Rack R2 2U</nombre>
+    <categoria>Servidores</categoria>
+    <marca>Kairo</marca>
+    <precio moneda="USD" periodo="unico">5890.00</precio>
+    <stock disponibilidad="bajo-stock">4</stock>
+    <valoracion>4.7</valoracion>
+    <descripcion>Servidor de rack de doble zócalo para virtualización, bases de datos y clústeres de almacenamiento definido por software.</descripcion>
+    <especificaciones>
+      <spec nombre="Procesadores">2× 32 núcleos</spec>
+      <spec nombre="Memoria">256 GB DDR5 RDIMM</spec>
+      <spec nombre="Bahías">12× NVMe U.2 hot-swap</spec>
+      <spec nombre="Red">2× 25 GbE SFP28</spec>
+    </especificaciones>
+    <imagen src="img/products/server.svg" alt="Ilustración del servidor de rack Kairo R2 de dos unidades con bahías frontales"/>
+  </producto>
+
+</catalogo>
