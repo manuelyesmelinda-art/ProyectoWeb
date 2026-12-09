@@ -1,6 +1,6 @@
 /**
  * catalog.js — Catálogo dinámico XML + XSLT
- * NexusTech Hardware & Cloud
+ * Brasa Equipos & Nube
  *
  * Flujo (tres motores, del preferido al de último recurso):
  *  1. Descarga xml/datos.xml y xml/catalogo.xsl con fetch().

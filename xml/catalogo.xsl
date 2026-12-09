@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   catalogo.xsl — Transformación XSLT 1.0 de datos.xml a tarjetas HTML.
-  NexusTech Hardware & Cloud
+  Brasa Equipos & Nube
 
   Se ejecuta en el navegador mediante XSLTProcessor (js/catalog.js) y
   devuelve un fragmento HTML que se inserta en #catalog-output de catalog.html.

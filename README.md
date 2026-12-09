@@ -1,4 +1,4 @@
-# NexusTech Hardware & Cloud
+# Brasa Equipos & Nube
 
 Sitio web estático de demostración de una empresa tecnológica ficticia, construido con **HTML5, CSS3, XML, DTD, XSD, XSLT y JavaScript** sin dependencias externas. Listo para publicarse en **GitHub Pages**.
 
@@ -68,14 +68,14 @@ Ambas validaciones deben devolver `True`.
 
 ## Publicar en GitHub Pages
 
-1. Crea un repositorio nuevo en GitHub (por ejemplo `nexustech-web`), público y **sin** README inicial.
+1. Crea un repositorio nuevo en GitHub (por ejemplo `brasa-web`), público y **sin** README inicial.
 2. En la carpeta del proyecto:
    ```bash
    git init
    git add .
-   git commit -m "Sitio NexusTech Hardware & Cloud"
+   git commit -m "Sitio Brasa Equipos & Nube"
    git branch -M main
-   git remote add origin https://github.com/TU-USUARIO/nexustech-web.git
+   git remote add origin https://github.com/TU-USUARIO/brasa-web.git
    git push -u origin main
    ```
    (Alternativa sin terminal: en el repositorio, **Add file → Upload files**, arrastra **todo el contenido** de la carpeta —no la carpeta en sí— y confirma.)
@@ -83,7 +83,7 @@ Ambas validaciones deben devolver `True`.
    - *Source*: **Deploy from a branch**
    - *Branch*: **main** y carpeta **/ (root)** → **Save**.
 4. Espera 1–2 minutos (pestaña **Actions** muestra el despliegue). La URL será
-   `https://TU-USUARIO.github.io/nexustech-web/`.
+   `https://TU-USUARIO.github.io/brasa-web/`.
 
 ## Lista de verificación tras publicar
 

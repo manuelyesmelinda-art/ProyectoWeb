@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  datos.xml — Catálogo de productos y soluciones de NexusTech Hardware & Cloud.
+  datos.xml — Catálogo de productos y soluciones de Brasa Equipos & Nube.
   Validable contra:
     · DTD : catalogo.dtd  (declarada en el DOCTYPE)
     · XSD : catalogo.xsd  (declarado en xsi:noNamespaceSchemaLocation)
@@ -12,24 +12,24 @@
           version="1.0"
           actualizado="2026-11-30">
 
-  <producto id="NX-LAP-001" destacado="si">
-    <nombre>NexusBook Pro 14</nombre>
+  <producto id="BR-LAP-001" destacado="si">
+    <nombre>Ascua Pro 14</nombre>
     <categoria>Portátiles</categoria>
-    <marca>NexusTech</marca>
+    <marca>Brasa</marca>
     <precio moneda="USD" periodo="unico">1499.00</precio>
     <stock disponibilidad="en-stock">24</stock>
     <valoracion>4.8</valoracion>
     <descripcion>Portátil ultraligero de 1,2 kg para desarrollo y creación de contenido, con chasis de aluminio reciclado y hasta 18 horas de autonomía.</descripcion>
     <especificaciones>
-      <spec nombre="Procesador">Nexus N3 Pro, 12 núcleos</spec>
+      <spec nombre="Procesador">Fragua F3 Pro, 12 núcleos</spec>
       <spec nombre="Memoria">32 GB LPDDR5X</spec>
       <spec nombre="Almacenamiento">1 TB SSD NVMe Gen4</spec>
       <spec nombre="Pantalla">14" OLED 2,8K a 120 Hz</spec>
     </especificaciones>
-    <imagen src="img/products/laptop.svg" alt="Ilustración del portátil NexusBook Pro 14 abierto con código en pantalla"/>
+    <imagen src="img/products/laptop.svg" alt="Ilustración del portátil Ascua Pro 14 abierto con código en pantalla"/>
   </producto>
 
-  <producto id="NX-DSK-002" destacado="si">
+  <producto id="BR-DSK-002" destacado="si">
     <nombre>Workstation Titan X9</nombre>
     <categoria>Equipos de escritorio</categoria>
     <marca>Kairo</marca>
@@ -46,7 +46,7 @@
     <imagen src="img/products/workstation.svg" alt="Ilustración de la torre Workstation Titan X9 con iluminación cian"/>
   </producto>
 
-  <producto id="NX-GPU-003" destacado="no">
+  <producto id="BR-GPU-003" destacado="no">
     <nombre>Voltra V80 Ti 16 GB</nombre>
     <categoria>Componentes</categoria>
     <marca>Voltra</marca>
@@ -63,7 +63,7 @@
     <imagen src="img/products/gpu.svg" alt="Ilustración de la tarjeta gráfica Voltra V80 Ti con dos ventiladores"/>
   </producto>
 
-  <producto id="NX-SSD-004" destacado="no">
+  <producto id="BR-SSD-004" destacado="no">
     <nombre>Strata NVMe Gen5 2 TB</nombre>
     <categoria>Componentes</categoria>
     <marca>Strata</marca>
@@ -80,7 +80,7 @@
     <imagen src="img/products/ssd.svg" alt="Ilustración de la unidad SSD M.2 Strata NVMe Gen5"/>
   </producto>
 
-  <producto id="NX-MON-005" destacado="no">
+  <producto id="BR-MON-005" destacado="no">
     <nombre>Orbis View 27 4K</nombre>
     <categoria>Monitores</categoria>
     <marca>Orbis</marca>
@@ -97,7 +97,7 @@
     <imagen src="img/products/monitor.svg" alt="Ilustración del monitor Orbis View 27 mostrando un panel de métricas"/>
   </producto>
 
-  <producto id="NX-NET-006" destacado="no">
+  <producto id="BR-NET-006" destacado="no">
     <nombre>Helix Mesh Wi-Fi 7 (pack de 3)</nombre>
     <categoria>Redes</categoria>
     <marca>Helix</marca>
@@ -114,10 +114,10 @@
     <imagen src="img/products/router.svg" alt="Ilustración de un nodo del sistema Helix Mesh Wi-Fi 7 emitiendo señal"/>
   </producto>
 
-  <producto id="NX-CLD-007" destacado="si">
-    <nombre>Nexus Cloud VPS Pro</nombre>
+  <producto id="BR-CLD-007" destacado="si">
+    <nombre>Brasa Nube VPS Pro</nombre>
     <categoria>Soluciones cloud</categoria>
-    <marca>NexusTech</marca>
+    <marca>Brasa</marca>
     <precio moneda="USD" periodo="mensual">79.00</precio>
     <stock disponibilidad="bajo-demanda">0</stock>
     <valoracion>4.8</valoracion>
@@ -131,7 +131,7 @@
     <imagen src="img/products/cloud.svg" alt="Ilustración de una nube conectada a varios servidores virtuales"/>
   </producto>
 
-  <producto id="NX-SRV-008" destacado="no">
+  <producto id="BR-SRV-008" destacado="no">
     <nombre>Kairo Rack R2 2U</nombre>
     <categoria>Servidores</categoria>
     <marca>Kairo</marca>

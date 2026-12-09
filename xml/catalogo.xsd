@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   catalogo.xsd — Esquema XML (XSD 1.0) para datos.xml
-  NexusTech Hardware & Cloud
+  Brasa Equipos & Nube
 
   Complementa a catalogo.dtd añadiendo tipos de datos:
-    · id           → xs:ID con patrón NX-AAA-000
+    · id           → xs:ID con patrón BR-AAA-000
     · categoria    → lista cerrada de categorías
     · precio       → decimal ≥ 0 con 2 decimales
     · stock        → entero no negativo
@@ -20,7 +20,7 @@
 
   <xs:annotation>
     <xs:documentation>
-      Catálogo de productos y servicios tecnológicos de NexusTech Hardware &amp; Cloud.
+      Catálogo de productos y servicios tecnológicos de Brasa Equipos &amp; Nube.
     </xs:documentation>
   </xs:annotation>
 
@@ -31,7 +31,7 @@
       <xs:documentation>Identificador único: prefijo NX, código de familia de 3 letras y número de 3 dígitos.</xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:ID">
-      <xs:pattern value="NX-[A-Z]{3}-[0-9]{3}"/>
+      <xs:pattern value="BR-[A-Z]{3}-[0-9]{3}"/>
     </xs:restriction>
   </xs:simpleType>
 

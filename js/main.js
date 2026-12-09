@@ -1,6 +1,6 @@
 /**
  * main.js — Comportamiento común a todas las páginas
- * NexusTech Hardware & Cloud
+ * Brasa Equipos & Nube
  *
  *  - Menú de navegación adaptable (botón hamburguesa accesible).
  *  - Sombra de cabecera al hacer scroll.

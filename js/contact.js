@@ -1,6 +1,6 @@
 /**
  * contact.js — Validación accesible del formulario de contacto
- * NexusTech Hardware & Cloud
+ * Brasa Equipos & Nube
  *
  *  - Usa la API de validación de restricciones HTML5 (required, type, pattern,
  *    minlength...) y la complementa con mensajes personalizados en español.
@@ -240,7 +240,7 @@
       form.reset();
 
       if (success) {
-        var ticket = 'NX-' + Date.now().toString(36).toUpperCase().slice(-6);
+        var ticket = 'BR-' + Date.now().toString(36).toUpperCase().slice(-6);
         success.querySelector('[data-success-name]').textContent = nombre;
         success.querySelector('[data-success-ticket]').textContent = ticket;
         success.hidden = false;
